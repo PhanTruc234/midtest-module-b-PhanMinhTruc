@@ -1,12 +1,12 @@
 const findSecondLargestNumber = (arr) => {
-    if (arr.length < 1 || !Array.isArray(arr)) {
-        return "Invalid"
+    if (!Array.isArray(arr) || arr.length === 0) {
+        return "Invalid";
     }
     if (arr.length === 1) {
         return null
     }
-    let max = 0
-    let maxSecond = 0
+    let max = -Infinity
+    let maxSecond = -Infinity
     for (let key of arr) {
         if (key > max) {
             maxSecond = max
