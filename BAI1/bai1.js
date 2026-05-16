@@ -1,6 +1,6 @@
 const listCharacters =
     "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
-function generateId(length, prefix = "") {
+function generatorId(length, prefix = "") {
     // Xử lý và return về kết quả
     if (!Number.isInteger(length) || length <= 0 || length >= 100) {
         return "Length không hợp lệ";
