@@ -27,24 +27,24 @@ const categories = [
         ]
     }
 ]
-const transferSelect = (categories = [], level = 1) => {
+const transferSelect = (categories = [], index = 1) => {
     let content = ""
     categories.map((item) => {
-        if (level === 1) {
+        if (index === 1) {
             content += `
             <option value=${item.id}>
                 ${item.name}
             </option>
         `
         }
-        if (level === 2) {
+        if (index === 2) {
             content += `
             <option value=${item.id}>
                 |--${item.name}
             </option>
         `
         }
-        if (level === 3) {
+        if (index === 3) {
             content += `
             <option value=${item.id}>
                 |--|--${item.name}
@@ -52,7 +52,7 @@ const transferSelect = (categories = [], level = 1) => {
         `
         }
         if (item.children) {
-            const l = transferSelect(item.children, level + 1)
+            const l = transferSelect(item.children, index + 1)
             content += l
         }
     })
